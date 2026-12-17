@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roblox Horror AI</title>
+<style>
+body {
+  background: #101018;
+  color: white;
+  font-family: Arial;
+  padding: 20px;
+}
+main {
+  max-width: 600px;
+  margin: auto;
+}
+h1 {
+  color: #ff3655;
+  text-align: center;
+}
+input, select, button {
+  width: 100%;
+  padding: 14px;
+  margin: 10px 0;
+  box-sizing: border-box;
+  border-radius: 8px;
+}
+input, select {
+  background: #242432;
+  color: white;
+}
+button {
+  background: #e52d48;
+  color: white;
+  border: none;
+  font-weight: bold;
+}
+#output {
+  background: #242432;
+  padding: 15px;
+  white-space: pre-wrap;
+  line-height: 1.5;
+}
+</style>
+</head>
+<body>
+<main>
+<h1>👻 ROBLOX HORROR AI</h1>
+<p>Create your own horror story!</p>
+
+<input id="title" placeholder="Story title">
+
+<select id="place">
+<option>Abandoned School</option>
+<option>Dark Forest</option>
+<option>Haunted Hospital</option>
+<option>Abandoned House</option>
+</select>
+
+<button onclick="generate()">GENERATE STORY</button>
+
+<div id="output">Your story appears here.</div>
+
+<button onclick="copyStory()">COPY STORY</button>
+
+<script>
+function generate() {
+let title = document.getElementById("title").value || "The Unknown Player";
+let place = document.getElementById("place").value;
+
+let story = `TITLE: ${title}
+
+SCENE 1 - THE BEGINNING
+A Roblox character enters ${place}.
+Narrator: It was midnight when I entered this place.
+
+SCENE 2 - THE STRANGER
+A mysterious player appears.
+Narrator: I thought I was alone.
+
+SCENE 3 - THE WARNING
+Chat message: DON'T TURN AROUND.
+
+SCENE 4 - THE ESCAPE
+The character runs through a dark hallway.
+Narrator: I tried to escape, but the exit disappeared.
+
+SCENE 5 - THE TWIST
+A mysterious player appears behind me.
+Chat: WELCOME BACK.
+TO BE CONTINUED...`;
+
+document.getElementById("output").textContent = story;
+}
+
+function copyStory() {
+let story = document.getElementById("output").textContent;
+navigator.clipboard.writeText(story)
+.then(() => alert("Copied!"));
+}
+</script>
+</main>
+</body>
+</html>
+
+HTML
